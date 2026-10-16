@@ -67,11 +67,11 @@ dashboard, no supervisor, and no bundled reverse proxy.
 
 ## Pinned upstream
 
-- `cloudron/base:5.0.0` (Ubuntu 24.04, glibc 2.39), digest-pinned in the Dockerfile.
-- Meilisearch `1.51.0`, official GitHub release glibc binary for x86_64, pinned by sha256 in the
+- `cloudron/base:6.0.0@sha256:9bed4c8fa880645f8e669041ee28febe941481d00e9445e3e5a5483cb541d09b` (Ubuntu 26.04, glibc 2.43), digest-pinned in the Dockerfile.
+- Meilisearch `1.55.0`, official GitHub release glibc binary for x86_64, pinned by sha256 in the
   Dockerfile. Licence: MIT AND BUSL-1.1, community features only.
 - `meilitool`, from the same release if published as an asset, else extracted from the official
-  `getmeili/meilisearch:v1.51.0` Docker image in a build stage (musl static; verify with `file`).
+  `getmeili/meilisearch:v1.55.0` Docker image in a build stage (musl static; verify with `file`).
 
 ## Build shape
 

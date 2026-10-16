@@ -7,9 +7,9 @@
   "changelog": "file://CHANGELOG.md",
   "icon": "file://logo.png",
   "iconUrl": "https://raw.githubusercontent.com/OrcVole/meilisearch-cloudron/main/logo.png",
-  "version": "1.3.0",
-  "upstreamVersion": "1.54.0",
-  "dockerImage": "ghcr.io/orcvole/meilisearch-cloudron@sha256:cbeef5d877064a1bbe74a0f59da18c10571f5d0f946b9d6e2a5eb6b5983c9649",
+  "version": "1.4.0",
+  "upstreamVersion": "1.55.0",
+  "dockerImage": "ghcr.io/orcvole/meilisearch-cloudron@sha256:2b2cdda40bcd62a54766301ae2a9d94552e9315e95aa62452cf0b3a17d7021ed",
   "healthCheckPath": "/health",
   "httpPort": 7700,
   "addons": {

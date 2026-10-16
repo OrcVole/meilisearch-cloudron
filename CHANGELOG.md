@@ -1,3 +1,15 @@
+[1.4.0]
+
+- Base image cloudron/base 5.1.0 to 6.0.0 (Ubuntu 26.04, glibc 2.43). Meilisearch is a single
+  binary and the package installs nothing with apt, so the move needs no runtime change.
+- Upstream Meilisearch 1.54.0 to 1.55.0. New optional `inlineRule` search parameter to preview a
+  dynamic search rule (needs Enterprise Edition and the `dynamicSearchRules` experimental feature),
+  and a facet distribution entry in `showPerformanceDetails`. Also fixes a search-time panic when
+  highlighting some documents, and includes 1.54.1 to 1.54.3 (embedder and geo fixes, dynamic search
+  rule task fixes, and an upstream stability fix). Two fixes change relevancy or embedding behaviour
+  in edge cases, as upstream's compatibility policy allows. No dump or snapshot format change is
+  stated in the release notes.
+
 [1.3.0]
 
 - Tenant tokens, for apps that give each of their users a search limited to their own documents.

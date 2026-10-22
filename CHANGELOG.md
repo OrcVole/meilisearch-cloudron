@@ -1,3 +1,8 @@
+[1.4.1]
+
+- Base image cloudron/base 6.0.0 to 6.0.1: Ubuntu security updates, including the removal of the
+  compromised eMudhra emSign ECC Root CA - G3 from the trusted certificates.
+
 [1.4.0]
 
 - Base image cloudron/base 5.1.0 to 6.0.0 (Ubuntu 26.04, glibc 2.43). Meilisearch is a single

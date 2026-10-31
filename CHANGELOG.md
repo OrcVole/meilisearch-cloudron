@@ -1,3 +1,12 @@
+[1.4.2]
+
+- Upstream Meilisearch 1.55.0 to 1.56.0. New `sampledCount` option for the facet distribution (a rough
+  estimate that is quicker than sorting by `count`), embedder indexing now gives up early when the embedder
+  cannot take the load or is unavailable for too long and honours `Retry-After` in seconds, general search
+  performance work (PR #6571), and a fix for a wrong binary quantization state after deleting embedders
+  (PR #6679). Dependency updates include heed (PR #6687) and rustls 0.23.43 to 0.23.45 (PR #6672). No
+  dump or snapshot format change is stated in the release notes.
+
 [1.4.1]
 
 - Base image cloudron/base 6.0.0 to 6.0.1: Ubuntu security updates, including the removal of the

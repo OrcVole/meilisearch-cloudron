@@ -1,3 +1,14 @@
+[1.4.3]
+
+- Upstream Meilisearch 1.56.0 to 1.56.2 (includes 1.56.1). Security fixes in 1.56.1, which upstream says make
+  updating recommended for all users: memory consumption and runtime of long filters (PR #6695) and rustls
+  0.23.45 to 0.23.46 (PR #6706). Also fixes ranking scores greater than 1 (PR #6703), a panic when changing
+  searchable attributes after a document update inserted new nested fields (PR #6700), snapshot creation
+  failing when the map size was not a multiple of the page size (PR #6699), and, in 1.56.2, a leftover debug
+  statement that could impede performance (PR #6725). The upstream Docker image the package takes `meilitool`
+  from also refreshes its CA certificates (PR #6705). No dump or snapshot format change is stated in the
+  release notes.
+
 [1.4.2]
 
 - Upstream Meilisearch 1.55.0 to 1.56.0. New `sampledCount` option for the facet distribution (a rough

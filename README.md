@@ -373,12 +373,13 @@ large dump import. See `docs/PACKAGING-NOTES.md` for what is verified versus ass
 
 ## Licence
 
-Meilisearch is dual licensed, `SPDX-License-Identifier: MIT AND BUSL-1.1`. The core engine,
+Meilisearch is dual licensed, `SPDX-License-Identifier: MIT AND OpenLDAP AND BUSL-1.1`. The core engine,
 including single-node self-hosting with local snapshots and dumps, is MIT licensed. A smaller
 enterprise edition subset, covering features such as sharding and remote snapshot storage, is
 licensed under the Business Source License 1.1 and requires a commercial agreement with Meilisearch
 for production use. This package configures and runs only the MIT-licensed community engine; it
-enables no enterprise edition feature. The package `LICENSE` file mirrors the exact upstream dual
-licence, alongside the upstream `LICENSE-MIT` and `LICENSE-EE` texts it points to, unmodified. The
+enables no enterprise edition feature. The LMDB connector (heed) carries the OpenLDAP
+Public License as well. The package `LICENSE` file mirrors the exact upstream text, alongside the upstream
+`LICENSE-MIT`, `LICENSE-OPENLDAP` and `LICENSE-EE` texts it points to, unmodified. The
 packaging work in this repository (the Dockerfile, the entrypoint, the manifest, and the
 documentation) is the copyright of its author.

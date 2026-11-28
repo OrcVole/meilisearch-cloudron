@@ -1,6 +1,6 @@
 # AGENTS.md: Meilisearch Cloudron package working contract
 
-The settled-decisions record for packaging **Meilisearch** (`meilisearch`, MIT AND BUSL-1.1) as a
+The settled-decisions record for packaging **Meilisearch** (`meilisearch`, MIT AND OpenLDAP AND BUSL-1.1) as a
 Cloudron community app. Read this before changing anything. Do not relitigate these decisions
 without a concrete reason found on a running box. **The box is the authority, not the docs.**
 
@@ -68,10 +68,10 @@ dashboard, no supervisor, and no bundled reverse proxy.
 ## Pinned upstream
 
 - `cloudron/base:6.0.1@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff292858e10d9d5768ee` (Ubuntu 26.04, glibc 2.43), digest-pinned in the Dockerfile.
-- Meilisearch `1.56.2`, official GitHub release glibc binary for x86_64, pinned by sha256 in the
-  Dockerfile. Licence: MIT AND BUSL-1.1, community features only.
+- Meilisearch `1.58.0`, official GitHub release glibc binary for x86_64, pinned by sha256 in the
+  Dockerfile. Licence: MIT AND OpenLDAP AND BUSL-1.1, community features only.
 - `meilitool`, from the same release if published as an asset, else extracted from the official
-  `getmeili/meilisearch:v1.56.2` Docker image in a build stage (musl static; verify with `file`).
+  `getmeili/meilisearch:v1.58.0` Docker image in a build stage (musl static; verify with `file`).
 
 ## Build shape
 

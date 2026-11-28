@@ -7,8 +7,9 @@
 # Two upstream artefacts are used, and they are NOT the same build:
 #
 #   * `meilisearch` comes from the official GitHub release asset `meilisearch-linux-amd64`, which
-#     is a glibc-linked dynamic executable requiring at most GLIBC_2.35. cloudron/base:6.0.1 is
-#     Ubuntu 26.04 with glibc 2.43, which satisfies it. The linkage gate below fails the BUILD if
+#     is a glibc-linked dynamic executable requiring at most GLIBC_2.39 (2.35 up to 1.56.2; upstream
+#     moved its release runner to Ubuntu 24.04). cloudron/base:6.0.1 is Ubuntu 26.04 with glibc
+#     2.43, which satisfies it. The linkage gate below fails the BUILD if
 #     that ever stops being true, rather than letting it surface as a runtime crash.
 #   * `meilitool` is not published as a release asset at all, so it is taken from the official
 #     Alpine image. It is musl-linked and, contrary to the assumption recorded in ADR 0001, it is
@@ -18,22 +19,22 @@
 #     from the base image could pick it up. See the History note in ADR 0001.
 
 # renovate: datasource=github-releases depName=meilisearch/meilisearch
-ARG MEILISEARCH_VERSION=1.56.2
+ARG MEILISEARCH_VERSION=1.58.0
 
 # --- Stage 1: the official upstream image, used only as a source for meilitool and musl ------
-# Pinned by digest (resolved 2026-11-14). Tag v1.56.2 resolves to this multi-architecture index.
-FROM docker.io/getmeili/meilisearch:v1.56.2@sha256:9600db22be3fcbf3d506176d3a73dd70a65c5719d9aa1d2837355b75afb8f4fb AS upstream
+# Pinned by digest (resolved 2026-11-28). Tag v1.58.0 resolves to this multi-architecture index.
+FROM docker.io/getmeili/meilisearch:v1.58.0@sha256:cee0d2e31191594ff8e1651eb144aabd95b389a0bc3532327ecfb9ed91dffe7e AS upstream
 
 # --- Stage 2: fetch and verify the official release binary ----------------------------------
 # Built on the same base as the final stage so the build needs no third image.
 FROM docker.io/cloudron/base:6.0.1@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff292858e10d9d5768ee AS fetch
 
 ARG MEILISEARCH_VERSION
-# sha256 of meilisearch-linux-amd64 for v1.56.2, taken from the `digest` field of the GitHub
-# releases API asset object (api.github.com/repos/meilisearch/meilisearch/releases/tags/v1.56.2)
-# on 2026-11-14; the build's own `sha256sum -c` below re-verifies it over the downloaded file.
+# sha256 of meilisearch-linux-amd64 for v1.58.0, taken from the `digest` field of the GitHub
+# releases API asset object (api.github.com/repos/meilisearch/meilisearch/releases/tags/v1.58.0)
+# on 2026-11-28; the build's own `sha256sum -c` below re-verifies it over the downloaded file.
 # Upstream publishes no separate checksum file with the release.
-ARG MEILISEARCH_SHA256=fa2e1043139998df2056ce136d10bc35e0c252051052667ca3146bac2eb0288b
+ARG MEILISEARCH_SHA256=5e217e1694450455dc557c3719a00472e567957e4fbc3bd82de2762ded2155b7
 
 RUN set -eux; \
     curl -fsSL -o /tmp/meilisearch \
@@ -83,7 +84,7 @@ ENV MEILISEARCH_VERSION=${MEILISEARCH_VERSION}
 
 # Linkage gate: fail the BUILD if either binary cannot resolve its libraries on this base, or if
 # either one does not execute and report the expected version. This is the gate ADR 0001 calls
-# for. It passes on base 6.0.1 (glibc 2.43, binary needs at most GLIBC_2.35), and it guards
+# for. It passes on base 6.0.1 (glibc 2.43, binary needs at most GLIBC_2.39), and it guards
 # against a future base downgrade or an upstream toolchain bump that raises the glibc floor.
 RUN set -eux; \
     file /app/code/meilisearch; \

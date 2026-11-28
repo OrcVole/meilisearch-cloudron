@@ -1,3 +1,19 @@
+[1.4.4]
+
+- Upstream Meilisearch 1.56.2 to 1.58.0 (includes 1.57.0). No security fixes are listed in the release notes.
+- Search results can differ after this update: a federated search no longer skips every other ranking rule
+  where relevancy and sort rules are interleaved, a regression since 1.54 (PR #6731), and typo tolerance now
+  treats a concatenated match such as `spiderman` for the query `spider man` as equal to a one-typo match
+  (PR #6740).
+- New index setting `wordPosition.enabled` (default `true`). Setting it to `false` speeds up indexing, at the
+  cost of the `wordPosition` ranking rule and part of `attribute` and `exactness` (PR #6708). Changing it
+  reindexes the searchable fields.
+- New route and body parameter to read the target state of dynamic search rules (PR #6715), which needs
+  Enterprise Edition.
+- Upstream's licence expression now also names the OpenLDAP licence for the LMDB connector (PR #6732). The
+  release notes state no dump or snapshot format change and no migration; the store is upgraded in place on
+  the first start, as on every version change.
+
 [1.4.3]
 
 - Upstream Meilisearch 1.56.0 to 1.56.2 (includes 1.56.1). Security fixes in 1.56.1, which upstream says make

@@ -1,3 +1,18 @@
+[1.4.5]
+
+- Upstream Meilisearch 1.58.0 to 1.59.0. No security fixes are listed in the release notes.
+- **The store is upgraded in place on the first start.** This version changes how each index stores the state of
+  its embedders. To go back, restore the backup taken before the update: 1.58.0 cannot open an upgraded store, so
+  the package rebuilds it from the snapshot or dump in that backup, and anything written after the backup is lost.
+  The dump format is unchanged.
+- `totalHits`, `totalPages` and `estimatedTotalHits` respect `pagination.maxTotalHits` again (PR #6496). Recent
+  versions reported the full count, so a search matching more documents than the limit (1,000 unless you changed
+  it) now reports the limit.
+- Two new filters for the experimental `multimodal` feature list the documents whose template failed to render or
+  which failed to embed: `_vectors.<embedder>.renderingError EXISTS` and `_vectors.<embedder>.embeddingError EXISTS`
+  (PR #6701). Failures from before this update are not listed.
+- The performance details of a federated search report the time spent applying `distinct` (PR #6751).
+
 [1.4.4]
 
 - Upstream Meilisearch 1.56.2 to 1.58.0 (includes 1.57.0). No security fixes are listed in the release notes.

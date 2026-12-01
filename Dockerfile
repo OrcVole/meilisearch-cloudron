@@ -19,22 +19,22 @@
 #     from the base image could pick it up. See the History note in ADR 0001.
 
 # renovate: datasource=github-releases depName=meilisearch/meilisearch
-ARG MEILISEARCH_VERSION=1.58.0
+ARG MEILISEARCH_VERSION=1.59.0
 
 # --- Stage 1: the official upstream image, used only as a source for meilitool and musl ------
-# Pinned by digest (resolved 2026-11-28). Tag v1.58.0 resolves to this multi-architecture index.
-FROM docker.io/getmeili/meilisearch:v1.58.0@sha256:cee0d2e31191594ff8e1651eb144aabd95b389a0bc3532327ecfb9ed91dffe7e AS upstream
+# Pinned by digest (resolved 2026-11-30). Tag v1.59.0 resolves to this multi-architecture index.
+FROM docker.io/getmeili/meilisearch:v1.59.0@sha256:159db8c7967f7443f7f4b73fe0382e31cbdc27727641d9867d246c71685ad0e5 AS upstream
 
 # --- Stage 2: fetch and verify the official release binary ----------------------------------
 # Built on the same base as the final stage so the build needs no third image.
 FROM docker.io/cloudron/base:6.0.1@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff292858e10d9d5768ee AS fetch
 
 ARG MEILISEARCH_VERSION
-# sha256 of meilisearch-linux-amd64 for v1.58.0, taken from the `digest` field of the GitHub
-# releases API asset object (api.github.com/repos/meilisearch/meilisearch/releases/tags/v1.58.0)
-# on 2026-11-28; the build's own `sha256sum -c` below re-verifies it over the downloaded file.
+# sha256 of meilisearch-linux-amd64 for v1.59.0, taken from the `digest` field of the GitHub
+# releases API asset object (api.github.com/repos/meilisearch/meilisearch/releases/tags/v1.59.0)
+# on 2026-11-30; the build's own `sha256sum -c` below re-verifies it over the downloaded file.
 # Upstream publishes no separate checksum file with the release.
-ARG MEILISEARCH_SHA256=5e217e1694450455dc557c3719a00472e567957e4fbc3bd82de2762ded2155b7
+ARG MEILISEARCH_SHA256=12c6169aea785dca2b3d8ae75299e05a840c45cf385b5615e974c33da5f63e8b
 
 RUN set -eux; \
     curl -fsSL -o /tmp/meilisearch \

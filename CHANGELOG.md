@@ -1,3 +1,21 @@
+[1.4.6]
+
+- Base image cloudron/base 6.0.2 (Ubuntu security updates).
+- Upstream Meilisearch 1.59.0 to 1.60.0.
+- Security: API keys are redacted so they no longer appear in the logs (PR #6771; upstream reports that a key
+  allowed only to read `/metrics` could see the `remoteExport` API key there). Renaming an index now checks that
+  the caller may use the new uid (PR #6758).
+- **The store is upgraded in place on the first start**, as for every minor release: the version file moves from
+  1.59.0 to 1.60.0 through the supervised `upgradeDatabase` task. The notes list no data migration, and upstream
+  adds no new upgrade step in this release. To go back, restore the backup taken before the update: 1.59.0
+  cannot open an upgraded store, so the package rebuilds it from the snapshot or dump in that backup, and
+  anything written after the backup is lost. The dump format is unchanged.
+- The experimental `ignoreEmbedderFailure` setting can now be switched at runtime and overrides
+  `MEILI_EXPERIMENTAL_CONFIG_EMBEDDER_FAILURE_MODES` when true (PR #6764). The `/render-template` route and the
+  `_vectors ... EXISTS` filters no longer need an experimental feature (PR #6775). The experimental feature
+  `disableDocumentsFetchQueue` is removed; document routes always use the search queue.
+- Fix: changing `typoTolerance.disableOnNumbers` reindexes correctly (PR #6773).
+
 [1.4.5]
 
 - Upstream Meilisearch 1.58.0 to 1.59.0. No security fixes are listed in the release notes.
